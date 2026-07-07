@@ -1,6 +1,11 @@
 import dotenv from "dotenv";
 dotenv.config();
 
+// Added by chan 
+console.log("JWT_SECRET =", process.env.JWT_SECRET);
+console.log("NODE_ENV =", process.env.NODE_ENV);
+
+
 import app from "./app.js";
 import connectDB from "./config/db.js";
 
@@ -26,6 +31,9 @@ const start = async () => {
 
 start();
 
-process.on('unhandledRejection', (err) => {
-  console.error(`Error: ${err.message}`);
+// process.on('unhandledRejection', (err) => {
+//   console.error(`Error: ${err.message}`);
+
+process.on("unhandledRejection", (err) => {
+  console.error(err);
 });

@@ -29,7 +29,7 @@ export default function LoginPage() {
 
     try {
       const response = await loginApi(formData);
-      
+      console.log("LOGIN RESPONSE:", response);
       if (response.success) {
         login(response.data);
         router.push('/dashboard');
